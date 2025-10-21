@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web-Based Text Encryption Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Text Encryption & Decryption Tool</h1>
+
+        <!-- Encryption Section -->
+        <div class="form-section">
+            <h2>Encrypt Your Message</h2>
+            <label for="plaintext">Enter Plain Text:</label>
+            <textarea id="plaintext" placeholder="Type your message here..."></textarea>
+
+            <label for="algorithmEncrypt">Select Encryption Algorithm:</label>
+            <select id="algorithmEncrypt">
+                <option value="">-- Choose an algorithm --</option>
+                <option value="caesar">Caesar Cipher (Shift 3)</option>
+                <option value="aes">AES (Enter passphrase when prompted)</option>
+                <option value="base64">Base64 Encoding</option>
+            </select>
+
+            <button id="encryptBtn">Encrypt 🔒</button>
+
+            <label for="ciphertext">Encrypted Text:</label>
+            <textarea id="ciphertext" readonly placeholder="Encrypted output will appear here..."></textarea>
+
+            <div id="errorEncrypt" class="error"></div>
+        </div>
+
+        <!-- Decryption Section -->
+        <div class="form-section">
+            <h2>Decrypt Your Message</h2>
+            <label for="ciphertextDecrypt">Enter Cipher Text:</label>
+            <textarea id="ciphertextDecrypt" placeholder="Paste the encrypted text here..."></textarea>
+
+            <label for="algorithmDecrypt">Select Decryption Algorithm:</label>
+            <select id="algorithmDecrypt">
+                <option value="">-- Choose an algorithm --</option>
+                <option value="caesar">Caesar Cipher (Shift -3)</option>
+                <option value="aes">AES (Enter same passphrase)</option>
+                <option value="base64">Base64 Decoding</option>
+            </select>
+
+            <button id="decryptBtn">Decrypt 🔓</button>
+
+            <label for="plaintextDecrypt">Decrypted Text:</label>
+            <textarea id="plaintextDecrypt" readonly placeholder="Decrypted output will appear here..."></textarea>
+
+            <div id="errorDecrypt" class="error"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Developed by Amir • Web Security Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
